@@ -1,0 +1,64 @@
+# unsup config format
+In order for the unsup agent to be used, an `unsup.ini` must be present in the
+working directory defining where to get the manifest from and how the program
+being launched will behave.
+
+## Required Keys
+
+* **`version`**: The version of the unsup configuration format. Must be `1`.
+* **`source_format`**: The format of the manifest to download. Must be `unsup`.
+* **`source`**: The URL to the root manifest.
+
+## Optional Keys
+
+* **`preset`**: A built-in [config preset] to inherit from, such as `minecraft`.
+* **`use_envs`**: If `true`, environment support is enabled. See Environments.
+* **`recognize_nogui`**: If `true`, the argument `nogui` or `--nogui` to the wrapped program will be recognized and used to disable the [Puppet]. Enabled by the `minecraft` profile.
+* **`no_gui`**: If `true`, the [Puppet] will be disabled.
+* **`public_key`**: Defines the public key to use to verify signed files. See [Signing].
+* **`flavor`**: Defines the default flavor to use when updating. The user will still be allowed to choose a flavor if the Puppet is enabled and can start.
+
+## Puppet Keys
+
+* **`subtitle`**: The initial subtitle to use.
+
+### Colors
+All of these keys must be specified in a `[colors]` section. They are all hex
+RRGGBB colors.
+
+* **`background`**: The window background. Default: `263238`
+* **`title``**: The title text color. Default: `FFFFFF`
+* **`subtitle`**: The subtitle text color. Default: `90A4AE`
+* **`progress`**: The color of the filled portion of the progress wheel. Default: `1DE9B6`
+* **`progress_track`**: The color of the non-filled portion of the progress wheel. Default: `455A64`
+* **`dialog`**: The color of the text in a dialog. Default: `FFFFFF`
+* **`button`**: The background color of buttons. Default: `009688`
+* **`button_text`**: The color of text in buttons. Default: `FFFFFF`
+
+## Environments
+Environments are a way to specify an implicit limitation on valid files when
+performing an update. If the agent is being run in standalone mode, the
+environment must be specified as the first command line argument. If it's being
+run as an agent, then autodetection can be performed by checking for classes
+defined by the application.
+
+An example of this can be seen in the [minecraft preset]:
+
+```ini
+[env.client]
+marker=net.minecraft.client.main.Main
+
+[env.server]
+marker=*
+```
+
+Environment markers are checked in the order they are defined, and * matches
+everything. So, if a class with the fully-qualified name
+`net.minecraft.client.main.Main` is found, then the environment will be set to
+`client`, otherwise it will be set to `server`. Multiple markers for one
+environment can be specified, and will be checked in order.
+
+[config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets
+[Puppet]: https://git.sleeping.town/unascribed/unsup/wiki/Puppet
+[Signing]: https://git.sleeping.town/unascribed/unsup/wiki/Signing
+[minecraft preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets/minecraft.ini
