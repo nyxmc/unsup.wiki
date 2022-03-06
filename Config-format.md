@@ -27,7 +27,7 @@ All of these keys must be specified in a `[colors]` section. They are all hex
 RRGGBB colors.
 
 * **`background`**: The window background. Default: `263238`
-* **`title``**: The title text color. Default: `FFFFFF`
+* **`title`**: The title text color. Default: `FFFFFF`
 * **`subtitle`**: The subtitle text color. Default: `90A4AE`
 * **`progress`**: The color of the filled portion of the progress wheel. Default: `1DE9B6`
 * **`progress_track`**: The color of the non-filled portion of the progress wheel. Default: `455A64`
