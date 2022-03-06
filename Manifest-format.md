@@ -65,7 +65,7 @@ must have higher version codes than older ones).
 `flavors` defines user-selectable alternative configurations, presented when the
 pack is first installed. A flavor must define a machine-readable `id`, a
 human-readable `name`, and optionally an array of environments that the flavor
-is applicable for. (Environments are described in more detail in `CONFIG.md`).
+is applicable for. (Environments are described in more detail in [Config format](/Config format)).
 
 The unsup creator will additionally put a special `creator` object in the root
 manifest containing additional information. This information is specific to the
