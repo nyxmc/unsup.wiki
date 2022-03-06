@@ -29,8 +29,8 @@ RRGGBB colors.
 * **`background`**: The window background. Default: `263238`
 * **`title`**: The title text color. Default: `FFFFFF`
 * **`subtitle`**: The subtitle text color. Default: `90A4AE`
-* **`progress`**: The color of the filled portion of the progress wheel. Default: `1DE9B6`
-* **`progress_track`**: The color of the non-filled portion of the progress wheel. Default: `455A64`
+* **`progress`**: The color of the filled portion of the progress bar and wheel. Default: `1DE9B6`
+* **`progress_track`**: The color of the non-filled portion of the progress bar. Default: `455A64`
 * **`dialog`**: The color of the text in a dialog. Default: `FFFFFF`
 * **`button`**: The background color of buttons. Default: `009688`
 * **`button_text`**: The color of text in buttons. Default: `FFFFFF`
