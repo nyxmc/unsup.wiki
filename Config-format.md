@@ -6,7 +6,9 @@ being launched will behave.
 ## Required Keys
 
 * **`version`**: The version of the unsup configuration format. Must be `1`.
-* **`source_format`**: The format of the manifest to download. Must be `unsup`.
+* **`source_format`**: The format of the manifest to download. Possible values:
+  * **`unsup`** - A native unsup-format manifest, described in this wiki. `source` must point to the `manifest.json`.
+  * **`packwiz`** - *New in 0.2.0* - a Packwiz-format pack. `source` must point to the `pack.toml`.
 * **`source`**: The URL to the root manifest.
 
 ## Optional Keys
