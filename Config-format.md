@@ -18,7 +18,7 @@ being launched will behave.
 * **`recognize_nogui`**: If `true`, the argument `nogui` or `--nogui` to the wrapped program will be recognized and used to disable the [Puppet]. Enabled by the `minecraft` profile.
 * **`no_gui`**: If `true`, the [Puppet] will be disabled.
 * **`public_key`**: Defines the public key to use to verify signed files. See [Signing].
-* **`flavor`**: Defines the default flavor to use when updating. The user will still be allowed to choose a flavor if the Puppet is enabled and can start.
+* ~~**`flavor`**~~: *Deprecated in 0.2.0* - Defines the default flavor to use when updating. The user will still be allowed to choose a flavor if the Puppet is enabled and can start.
 
 ## Puppet Keys
 
@@ -59,6 +59,22 @@ everything. So, if a class with the fully-qualified name
 `net.minecraft.client.main.Main` is found, then the environment will be set to
 `client`, otherwise it will be set to `server`. Multiple markers for one
 environment can be specified, and will be checked in order.
+
+## Flavor Groups
+As of 0.2.0, flavors have been further split up into "flavor groups". The legacy flavor behavior is now held by a flavor group named "default". You can specify default selections for each group in the config, like so:
+
+```ini
+[flavors]
+hard_mode=off
+
+; Client-only
+rendering_mod=sodium
+qdaa=on
+```
+
+This configures three flavor groups to select those values by default. If a GUI is available, the Puppet will still prompt the user for their selections, but will select these by default. It's strongly recommended to provide all defaults here, even if redundant, for server installations.
+
+Semicolons indicate comments; the above suggestion to put client-only flavors below a comment heading is just that; a suggestion.
 
 [config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets
 [Puppet]: https://git.sleeping.town/unascribed/unsup/wiki/Puppet
