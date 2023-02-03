@@ -40,19 +40,22 @@ To inform unsup that an unsup manifest exists, you must add this to the `version
 unsup = "0.2.0"
 ```
 
-This extends Packwiz' existing optional mod support. So, to an existing optional metafile, you can configure which unsup flavor it belongs to:
+Extra data not recognized by packwiz will be deleted when packwiz next modifies the file, so unfortunately this data can't be included inline in metafiles. To specify flavor ownership, you can add something like this to the `unsup.toml`:
 
 ```toml
-[option]
-optional = true
-default = false
-[unsup]
-flavor = "hard_mode_on"
+[metafile.sodium]
+flavors = ["iris", "sodium"]
+[metafile.indium]
+flavors = ["iris", "sodium"]
+[metafile.iris]
+flavors = "iris"
+[metafile.canvas]
+flavors = "canvas"
 ```
 
-You can use an array to add the mod to multiple flavors.
+The section header is the name of the metafile, without the `.pw.toml` suffix. Any metafile with a matching name will be affected by this.
 
-Any optional mods that do *not* have this section will have a flavor group automatically generated for them, named after the optional mod and with two choices, to turn it on or off. This will render as a checkbox in the GUI.
+Any optional mods that do *not* have a flavor group assigned will have one automatically generated for them, named after the metafile and with two choices, to turn it on or off. This will render as a checkbox in the GUI.
 
 Note that flavor names are globally unique, and if two flavor groups both specify a choice of the same ID, they will interfere.
 
