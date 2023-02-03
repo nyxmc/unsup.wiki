@@ -29,8 +29,7 @@ id = "canvas"
 name = "Canvas"
 description = "Installs Canvas, providing support for Canvas shaderpacks."
 
-[[unsup.flavor_groups]]
-id = "hard_mode"
+[[unsup.flavor_groups.hard_mode]]
 name = "Hard Mode"
 side = "both"
 choices = ["off", "on"]
