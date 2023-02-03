@@ -12,7 +12,7 @@ id = "rendering_mod"
 name = "Rendering Mod"
 side = "client"
 choices = ["none", "sodium", "iris", "canvas"]
-[[unsup.hard_mode]]
+[[unsup.flavor_group]]
 id = "hard_mode"
 name = "Hard Mode"
 side = "both"
