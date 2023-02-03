@@ -5,8 +5,6 @@
 To provide support for unsup's "flavor groups" in a Packwiz manifest, you can add a structure like the following to a file named `unsup.toml`:
 
 ```toml
-enable_flavor_groups = true
-
 [flavor_groups.rendering_mod]
 name = "Rendering Mod"
 description = "Which rendering mod you'd like to use.\nIncreases or decreases performance depending on choices."
