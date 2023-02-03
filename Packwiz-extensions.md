@@ -2,37 +2,42 @@
 
 ## Flavor groups
 
-To provide support for unsup's "flavor groups" in a Packwiz manifest, you can add a structure like the following to `pack.toml`:
+To provide support for unsup's "flavor groups" in a Packwiz manifest, you can add a structure like the following to a file named `unsup.toml`:
 
 ```toml
-[unsup]
-flavor_groups = true
+enable_flavor_groups = true
 
-[unsup.flavor_groups.rendering_mod]
+[flavor_groups.rendering_mod]
 name = "Rendering Mod"
 description = "Which rendering mod you'd like to use.\nIncreases or decreases performance depending on choices."
 side = "client"
-[[unsup.flavor_groups.rendering_mod.choices]]
+[[flavor_groups.rendering_mod.choices]]
 id = "no_rendering_mods"
 name = "None"
 description = "No rendering mods."
-[[unsup.flavor_groups.rendering_mod.choices]]
+[[flavor_groups.rendering_mod.choices]]
 id = "sodium"
 name = "Sodium"
 description = "Installs Sodium and Indium, greatly increasing performance."
-[[unsup.flavor_groups.rendering_mod.choices]]
+[[uns.flavor_groups.rendering_mod.choices]]
 id = "iris"
 name = "Iris"
 description = "Installs Sodium, Indium, and Iris, increasing performance and providing support for OptiFine shaderpacks."
-[[unsup.flavor_groups.rendering_mod.choices]]
+[[flavor_groups.rendering_mod.choices]]
 id = "canvas"
 name = "Canvas"
 description = "Installs Canvas, providing support for Canvas shaderpacks."
 
-[unsup.flavor_groups.hard_mode]
+[flavor_groups.hard_mode]
 name = "Hard Mode"
 side = "both"
 choices = ["hard_mode_off", "hard_mode_on"]
+```
+
+To inform unsup that an unsup manifest exists, you must add this to the `versions` section in pack.toml:
+
+```toml
+unsup = "0.2.0"
 ```
 
 This extends Packwiz' existing optional mod support. So, to an existing optional metafile, you can configure which unsup flavor it belongs to:
@@ -44,6 +49,8 @@ default = false
 [unsup]
 flavor = "hard_mode_on"
 ```
+
+You can use an array to add the mod to multiple flavors.
 
 Any optional mods that do *not* have this section will have a flavor group automatically generated for them, named after the optional mod and with two choices, to turn it on or off. This will render as a checkbox in the GUI.
 
