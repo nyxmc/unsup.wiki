@@ -42,9 +42,40 @@ with every possible thing defined:
 			{ "name": "1.0.0", "code": 1 }
 		]
 	},
-	"flavors": [
-		{ "id": "caffeine", "name": "CaffeineMC (Better performance)", "envs": [ "client" ] },
-		{ "id": "canvas", "name": "Canvas (Shader support)", "envs": [ "client" ] }
+	"flavor_groups": [
+		{
+			"id": "rendering_mod",
+			"name": "Rendering Mod",
+			"description": "Which rendering mod you'd like to use.\nIncreases or decreases performance depending on choices.",
+			"envs": [ "client" ],
+			"choices": [
+				{
+					"id": "no_rendering_mods",
+					"name": "None",
+					"description": "No rendering mods."
+				},
+				{
+					"id": "sodium",
+					"name": "Sodium",
+					"description": "Installs Sodium and Indium, greatly increasing performance."
+				},
+				{
+					"id": "iris",
+					"name": "Iris",
+					"description": "Installs Sodium, Indium, and Iris, increasing performance and providing support for OptiFine shaderpacks."
+				},
+				{
+					"id": "canvas",
+					"name": "Canvas",
+					"description": "Installs Canvas, providing support for Canvas shaderpacks."
+				}
+			]
+		},
+		{
+			"id": "hard_mode",
+			"name": "Hard Mode",
+			"choices": ["hard_mode_off", "hard_mode_on"]
+		}
 	]
 }
 ```
@@ -66,6 +97,19 @@ must have higher version codes than older ones).
 pack is first installed. A flavor must define a machine-readable `id`, a
 human-readable `name`, and optionally an array of environments that the flavor
 is applicable for. (Environments are described in more detail in [Config format](https://git.sleeping.town/unascribed/unsup/wiki/Config-format)).
+All flavors are mutually exclusive. ***This key is deprecated as of 0.2.0** -
+usage of flavor_groups is encouraged.*
+
+`flavor_groups` works as above, but allows specifying *groups* of flavors,
+instead of all flavors being mutually exclusive. **This key is new in 0.2.0**.
+Choice IDs must be unique between all flavor groups. A flavor group must
+define a machine-readable `id`, a human-readable `name`, optionally an array
+of environments that the group is applicable for, optionally a human-readable
+`description`, and an array of `choices` containing individual flavors thereof.
+Each flavor must have an `id`, and optionally a `name` or `description`. If
+a flavor group has exactly two choices that end in `_off` and `_on`, then it
+will be presented as a checkbox and the name is irrelevant. For this, you can
+use a string as shorthand to specify only the ID.
 
 The unsup creator will additionally put a special `creator` object in the root
 manifest containing additional information. This information is specific to the
