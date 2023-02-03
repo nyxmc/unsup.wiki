@@ -7,12 +7,12 @@ To provide support for unsup's "flavor groups" in a Packwiz manifest, you can ad
 ```toml
 [unsup]
 flavor_groups = true
-[[unsup.flavor_group]]
+[[unsup.flavor_groups]]
 id = "rendering_mod"
 name = "Rendering Mod"
 side = "client"
 choices = ["none", "sodium", "iris", "canvas"]
-[[unsup.flavor_group]]
+[[unsup.flavor_groups]]
 id = "hard_mode"
 name = "Hard Mode"
 side = "both"
