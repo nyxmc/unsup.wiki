@@ -19,7 +19,7 @@ description = "No rendering mods."
 id = "sodium"
 name = "Sodium"
 description = "Installs Sodium and Indium, greatly increasing performance."
-[[uns.flavor_groups.rendering_mod.choices]]
+[[flavor_groups.rendering_mod.choices]]
 id = "iris"
 name = "Iris"
 description = "Installs Sodium, Indium, and Iris, increasing performance and providing support for OptiFine shaderpacks."
