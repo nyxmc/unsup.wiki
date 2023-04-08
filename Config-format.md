@@ -65,11 +65,11 @@ As of 0.2.0, flavors have been further split up into "flavor groups". The legacy
 
 ```ini
 [flavors]
-hard_mode=off
+hard_mode=hard_mode_off
 
 ; Client-only
 rendering_mod=sodium
-qdaa=on
+qdaa=qdaa_on
 ```
 
 This configures three flavor groups to select those values by default. If a GUI is available, the Puppet will still prompt the user for their selections, but will select these by default. It's strongly recommended to provide all defaults here, even if redundant, for server installations.
