@@ -16,3 +16,12 @@ is assumed to be an OpenBSD Signify signature file.
 
 Signed manifests are not useful if your pack uses insecure hash algorithms. It is strongly recommended to use
 at least SHA-2. A warning will be printed if insecure algorithms are in use.
+
+For example, this added to an unsup.ini:
+
+```ini
+public_key=signify RWTSwM40VCzVER3YWt55m4Fvsg0sjZLEICikuU3cD91gR/2lii/jk67B
+```
+
+Will result in a `manifest.json.sig` (native format) or `pack.toml.sig` (Packwiz format) file being downloaded, and
+verified using the unsup release signing key, in Signify format.
