@@ -2,7 +2,7 @@ unsup has limited support for signed manifests. This can be used to verify the a
 before it is downloaded and the code it contains executed.
 
 Signing in unsup is enabled by setting the `public_key` setting in `unsup.ini`. The value can either be
-`ed25519:KEY`, where KEY is the base64 of a bare Ed25519 EdDSA public key, or `signify:KEY` where `KEY`
+`ed25519 KEY`, where KEY is the base64 of a bare Ed25519 EdDSA public key, or `signify KEY` where `KEY`
 is the base64 component of an OpenBSD Signify public key file.
 
 (`signify` support requires unsup v0.3.0 or later.)
