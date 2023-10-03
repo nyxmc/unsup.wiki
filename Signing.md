@@ -1,0 +1,16 @@
+unsup has limited support for signed manifests. This can be used to verify the authenticity of a pack,
+before it is downloaded and the code it contains executed.
+
+Signing in unsup is enabled by setting the `public_key` setting in `unsup.ini`. The value can either be
+`ed25519:KEY`, where KEY is the base64 of a bare Ed25519 EdDSA public key, or `signify:KEY` where `KEY`
+is the base64 component of an OpenBSD Signify public key file.
+
+When signing is enabled, all manifest files (manifest.json, version jsons, Packwiz pack.toml/index.toml, etc)
+will additionally have a file named the same but with `.sig` appended downloaded. This will be interpreted
+as a signature, and will be verified against the contents of the manifest file.
+
+In `ed25519` signing mode, the `.sig` file is assumed to be a raw EdDSA binary signature. In `signify` mode, it
+is assumed to be an OpenBSD Signify signature file.
+
+Signed manifests are not useful if your pack uses insecure hash algorithms. It is strongly recommended to use
+at least SHA-2. A warning will be printed if insecure algorithms are in use.
