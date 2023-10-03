@@ -7,9 +7,12 @@ is the base64 component of an OpenBSD Signify public key file.
 
 (`signify` support requires unsup v0.3.0 or later.)
 
-When signing is enabled, all manifest files (manifest.json, version jsons, Packwiz pack.toml/index.toml, etc)
+When signing is enabled, all manifest files (manifest.json, version jsons, etc)
 will additionally have a file named the same but with `.sig` appended downloaded. This will be interpreted
 as a signature, and will be verified against the contents of the manifest file.
+
+In Packwiz mode, only one signature is needed, as the entire format forms a chain of trust from the pack.toml.
+The signature is named `unsup.sig` to avoid conflict with other potential consumers of Packwiz packs.
 
 In `ed25519` signing mode, the `.sig` file is assumed to be a raw EdDSA binary signature. In `signify` mode, it
 is assumed to be an OpenBSD Signify signature file.
