@@ -19,6 +19,7 @@ being launched will behave.
 * **`no_gui`**: If `true`, the [Puppet] will be disabled.
 * **`public_key`**: Defines the public key to use to verify signed files. See [Signing].
 * ~~**`flavor`**~~: *Deprecated in 0.2.0* - Defines the default flavor to use when updating. The user will still be allowed to choose a flavor if the Puppet is enabled and can start.
+* **`update_mmc_pack`**: If `true`, then an `mmc-pack.json` and `patches` directory in the parent directory will be edited to keep in sync with component versions, as defined in a root manifest or Packwiz pack.toml.
 
 ## Puppet Keys
 
@@ -75,6 +76,32 @@ qdaa=qdaa_on
 This configures three flavor groups to select those values by default. If a GUI is available, the Puppet will still prompt the user for their selections, but will select these by default. It's strongly recommended to provide all defaults here, even if redundant, for server installations.
 
 Semicolons indicate comments; the above suggestion to put client-only flavors below a comment heading is just that; a suggestion.
+
+## MMC Component Mappings
+As of 0.3.0, unsup can update `mmc-pack.json` and the `patches` directory in the parent directory, for
+use with MultiMC/Prism Launcher packs.
+
+In order for unsup to determine what needs to be updated, it needs to be told what UIDs in the
+MultiMC components map to what component names in the manifest. The defaults in the `minecraft`
+preset are a good example of this:
+
+```ini
+[mmc-component-map]
+minecraft=net.minecraft
+minecraft=net.fabricmc.intermediary
+minecraft=org.quiltmc.hashed
+unsup=com.unascribed.sup
+unsup=com.unascribed.unsup
+fabric=net.fabricmc.fabric-loader
+quilt=org.quiltmc.quilt-loader
+liteloader=com.mumfrey.liteloader
+forge=net.minecraftforge
+neoforge=net.neoforged
+```
+
+You can add further definitions as necessary. Multiple keys will result in all of the unique values being
+updated, which is useful for multiple components with a shared version or components with no agreed-upon
+name.
 
 [config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets
 [Puppet]: https://git.sleeping.town/unascribed/unsup/wiki/Puppet
