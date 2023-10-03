@@ -5,6 +5,8 @@ Signing in unsup is enabled by setting the `public_key` setting in `unsup.ini`. 
 `ed25519:KEY`, where KEY is the base64 of a bare Ed25519 EdDSA public key, or `signify:KEY` where `KEY`
 is the base64 component of an OpenBSD Signify public key file.
 
+(`signify` support requires unsup v0.3.0 or later.)
+
 When signing is enabled, all manifest files (manifest.json, version jsons, Packwiz pack.toml/index.toml, etc)
 will additionally have a file named the same but with `.sig` appended downloaded. This will be interpreted
 as a signature, and will be verified against the contents of the manifest file.
