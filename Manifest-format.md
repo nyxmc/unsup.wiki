@@ -42,6 +42,11 @@ with every possible thing defined:
 			{ "name": "1.0.0", "code": 1 }
 		]
 	},
+    "component_versions": {
+        "unsup": "0.3.0",
+        "minecraft": "1.16.5",
+        "fabric": "0.14.22"
+    },
 	"flavor_groups": [
 		{
 			"id": "rendering_mod",
@@ -110,6 +115,12 @@ Each flavor must have an `id`, and optionally a `name` or `description`. If
 a flavor group has exactly two choices that end in `_off` and `_on`, then it
 will be presented as a checkbox and the name is irrelevant. For this, you can
 use a string as shorthand to specify only the ID.
+
+`component_versions` is new in 0.3.0, and describes the versions of the various
+"components" of this pack. It may be used by installers or generators to create
+appropriate instances, and can be used by unsup to update an `mmc-pack.json`
+in the parent directory if `update_mmc_pack` is enabled in the unsup.ini, which
+it is in the `minecraft` preset.
 
 The unsup creator will additionally put a special `creator` object in the root
 manifest containing additional information. This information is specific to the
