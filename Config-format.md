@@ -76,7 +76,7 @@ qdaa=qdaa_on
 
 This configures three flavor groups to select those values by default. If a GUI is available, the Puppet will still prompt the user for their selections, but will select these by default. It's strongly recommended to provide all defaults here, even if redundant, for server installations.
 
-Semicolons indicate comments; the above suggestion to put client-only flavors below a comment heading is just that; a suggestion.
+Semicolons indicate comments — the above suggestion to put client-only flavors below a comment heading is just that, a suggestion.
 
 ## MMC Component Mappings
 As of 0.3.0, unsup can update `mmc-pack.json` and the `patches` directory in the parent directory, for
