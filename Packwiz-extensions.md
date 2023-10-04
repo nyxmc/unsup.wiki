@@ -58,3 +58,9 @@ Any optional mods that do *not* have a flavor group assigned will have one autom
 Note that flavor names are globally unique, and if two flavor groups both specify a choice of the same ID, they will interfere.
 
 If Packwiz adds support for optional mod groups, unsup will gain support for this and this functionality will be deprecated.
+
+## Signing
+
+To provide support for unsup's signed manifests, an `unsup.sig` file may be provided that contains a signature of the `pack.toml`. As the `pack.toml` contains a hash of the `index.toml`, which in turn contains a hash of every single metafile and file in the pack, this establishes a chain of trust and is sufficient for verifying the pack… excepting SHA-2's weakness to length extension attacks. (unsup's native manifest format resists length extension attacks, but Packwiz has no protections)
+
+This file can either be a raw Ed25519 EdDSA binary signature (ed25519 mode) or an OpenBSD Signify signature (signify mode).
