@@ -121,7 +121,7 @@ button=E15817
 This is the configuration for Rewind Upsilon, which is used to test unsup's functionality. Change to fit
 your needs.
 
-[config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets
+[config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/com/unascribed/sup/presets
 [Puppet]: https://git.sleeping.town/unascribed/unsup/wiki/Puppet
 [Signing]: https://git.sleeping.town/unascribed/unsup/wiki/Signing
-[minecraft preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets/minecraft.ini
+[minecraft preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/com/unascribed/sup/presets/minecraft.ini
