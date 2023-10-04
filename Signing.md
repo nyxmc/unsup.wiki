@@ -26,5 +26,5 @@ For example, this added to an unsup.ini:
 public_key=signify RWTSwM40VCzVER3YWt55m4Fvsg0sjZLEICikuU3cD91gR/2lii/jk67B
 ```
 
-Will result in a `manifest.json.sig` (native format) or `pack.toml.sig` (Packwiz format) file being downloaded, and
+Will result in a `manifest.json.sig` (native format) or `unsup.sig` (Packwiz format) file being downloaded, and
 verified using the unsup release signing key, in Signify format.
