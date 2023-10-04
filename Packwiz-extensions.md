@@ -61,6 +61,6 @@ If Packwiz adds support for optional mod groups, unsup will gain support for thi
 
 ## Signing
 
-To provide support for unsup's signed manifests, an `unsup.sig` file may be provided that contains a signature of the `pack.toml`. As the `pack.toml` contains a hash of the `index.toml`, which in turn contains a hash of every single metafile and file in the pack, this establishes a chain of trust and is sufficient for verifying the pack… excepting SHA-2's weakness to length extension attacks. (unsup's native manifest format resists length extension attacks, but Packwiz has no protections)
+To provide support for unsup's signed manifests, an `unsup.sig` file may be provided that contains a signature of the `pack.toml`. As the `pack.toml` contains a hash of the `index.toml`, which in turn contains a hash of every single metafile and file in the pack, this establishes a chain of trust and is sufficient for verifying the pack.
 
 This file can either be a raw Ed25519 EdDSA binary signature (ed25519 mode) or an OpenBSD Signify signature (signify mode).
