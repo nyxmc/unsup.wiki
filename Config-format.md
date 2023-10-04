@@ -19,6 +19,7 @@ being launched will behave.
 * **`no_gui`**: If `true`, the [Puppet] will be disabled.
 * **`public_key`**: Defines the public key to use to verify signed files. See [Signing].
 * ~~**`flavor`**~~: *Deprecated in 0.2.0* - Defines the default flavor to use when updating. The user will still be allowed to choose a flavor if the Puppet is enabled and can start.
+* **`force_env`**: Force a specific env, such as `client`, rather than autodetecting. May be necessary on legacy Forge versions, as their binpatches will restore client classes on the server.
 * **`update_mmc_pack`**: If `true`, then an `mmc-pack.json` and `patches` directory in the parent directory will be edited to keep in sync with component versions, as defined in a root manifest or Packwiz pack.toml.
 
 ## Puppet Keys
@@ -102,6 +103,23 @@ neoforge=net.neoforged
 You can add further definitions as necessary. Multiple keys will result in all of the unique values being
 updated, which is useful for multiple components with a shared version or components with no agreed-upon
 name.
+
+## Sample Config
+```ini
+version=1
+preset=minecraft
+
+source_format=packwiz
+source=https://rewindmc.com/packwiz/upsilon/pack.toml
+public_key=signify RWRMdtXoEByibcnaB2iyFWE8g14yNd5Jp6XzXc/HgEE18baymXBMR4ak
+
+[colors]
+progress=E15817
+button=E15817
+```
+
+This is the configuration for Rewind Upsilon, which is used to test unsup's functionality. Change to fit
+your needs.
 
 [config preset]: https://git.sleeping.town/unascribed/unsup/src/branch/trunk/src/main/resources/presets
 [Puppet]: https://git.sleeping.town/unascribed/unsup/wiki/Puppet
